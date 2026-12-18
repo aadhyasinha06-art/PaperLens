@@ -1,9 +1,7 @@
-import ollama
+from llm import chat
 from retriever import hybrid_search, MAX_DISTANCE
 
 # ---------- Settings ----------
-LLM_MODEL = "llama3.2"
-OPTIONS = {"num_ctx": 4096, "num_predict": 200}
 NOT_FOUND = "Not found in this paper."
 
 # the aspects shown in the comparison table
@@ -37,12 +35,7 @@ Question: {aspect_question}
 
 Answer:"""
 
-    response = ollama.chat(
-        model=LLM_MODEL,
-        messages=[{"role": "user", "content": prompt}],
-        options=OPTIONS,
-    )
-    return response["message"]["content"].strip(), chunks[:3]
+    return str(chat(prompt)).strip(), chunks[:3]
 
 
 def compare_papers(docs, aspects=None, progress=None):

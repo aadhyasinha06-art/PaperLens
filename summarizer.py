@@ -1,11 +1,9 @@
 import os
-import ollama
+from llm import chat
 from indexer import get_collection
 
 # ---------- Settings ----------
-LLM_MODEL = "llama3.2"        # try "llama3.2:1b" for even more speed
 MAX_CHARS = 9000              # total text sent to the LLM (smaller = faster)
-OPTIONS = {"num_ctx": 4096, "num_predict": 500}   # limit input window and answer length
 CACHE_FOLDER = "data/summaries"
 # ------------------------------
 
@@ -82,12 +80,7 @@ Text:
 
 Summary:"""
 
-    response = ollama.chat(
-        model=LLM_MODEL,
-        messages=[{"role": "user", "content": prompt}],
-        options=OPTIONS,
-    )
-    summary = response["message"]["content"].strip()
+    summary = str(chat(prompt)).strip()
 
     if progress:
         progress(1, 1)
