@@ -1,14 +1,13 @@
 import re
-import ollama
+from llm import chat
 from retriever import hybrid_search, MAX_DISTANCE
 from citation import validate_answer
 
 # ---------- Settings ----------
-LLM_MODEL = "llama3.2"      # use "llama3.2:1b" if your PC is low on RAM
 SHOW_DEBUG = False
 NOT_FOUND = "The provided papers do not contain this information."
 HISTORY_TURNS = 4           # how many recent messages to use for follow-ups
-CONDENSE_OPTIONS = {"num_ctx": 2048, "num_predict": 80}
+CONDENSE_MAX_TOKENS = 80
 # ------------------------------
 
 # words that suggest a question depends on earlier chat
@@ -49,12 +48,8 @@ Follow-up question: {question}
 
 Standalone question:"""
 
-    response = ollama.chat(
-        model=LLM_MODEL,
-        messages=[{"role": "user", "content": prompt}],
-        options=CONDENSE_OPTIONS,
-    )
-    rewritten = response["message"]["content"].strip().split("\n")[0].strip('" ')
+    text = chat(prompt, max_tokens=CONDENSE_MAX_TOKENS)
+    rewritten = text.split("\n")[0].strip('" ')
 
     # safety: if the rewrite is empty or strangely long, use the original
     if not rewritten or len(rewritten) > 300:
@@ -105,11 +100,7 @@ def answer(question, docs=None, mode="hybrid_rerank", history=None):
                 "warning": None, "search_query": search_query}
 
     prompt = build_prompt(search_query, chunks)
-    response = ollama.chat(
-        model=LLM_MODEL,
-        messages=[{"role": "user", "content": prompt}],
-    )
-    raw = response["message"]["content"].strip()
+    raw = chat(prompt)
 
     if NOT_FOUND.lower() in raw.lower():
         return {"text": NOT_FOUND, "sources": [], "retrieved": chunks,
@@ -135,13 +126,13 @@ def answer(question, docs=None, mode="hybrid_rerank", history=None):
 
 
 if __name__ == "__main__":
-    chat = []   # remembers the conversation in the terminal too
+    chat_history = []   # remembers the conversation in the terminal too
     while True:
         q = input("\nAsk a question (or type 'quit'): ")
         if q.lower() == "quit":
             break
 
-        result = answer(q, history=chat)
+        result = answer(q, history=chat_history)
 
         print("\n(Searched for:", result["search_query"], ")")
         print("\nANSWER:\n", result["text"])
@@ -151,5 +142,5 @@ if __name__ == "__main__":
         for c in result["sources"]:
             print(f"  [{c['doc']}, p. {c['page']}]")
 
-        chat.append({"role": "user", "text": q})
-        chat.append({"role": "assistant", "text": result["text"]})
+        chat_history.append({"role": "user", "text": q})
+        chat_history.append({"role": "assistant", "text": result["text"]})

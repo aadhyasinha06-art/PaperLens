@@ -1,3 +1,4 @@
+import os
 import re
 import chromadb
 from rank_bm25 import BM25Okapi
@@ -18,6 +19,21 @@ embedder = SentenceTransformer(EMBED_MODEL)
 reranker = CrossEncoder(RERANK_MODEL)
 client = chromadb.PersistentClient(path="data/index")
 collection = client.get_or_create_collection("papers")
+
+
+def _auto_index_if_empty():
+    """On a fresh server (e.g. Streamlit Cloud) the index does not exist yet.
+    Build it once from the PDFs in the pdfs/ folder."""
+    if collection.count() > 0 or not os.path.isdir("pdfs"):
+        return
+    from indexer import index_pdf
+    for f in sorted(os.listdir("pdfs")):
+        if f.lower().endswith(".pdf"):
+            name = os.path.splitext(f)[0]
+            index_pdf(os.path.join("pdfs", f), name, embedder, collection)
+
+
+_auto_index_if_empty()
 
 # BM25 index is kept in memory and rebuilt when the number of chunks changes
 _bm25 = None
