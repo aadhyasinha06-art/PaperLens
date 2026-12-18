@@ -1,0 +1,12 @@
+question,type,correct_or_refused,citation_ok,invented_citation,answer
+What is the tunable bandwidth?,answerable,True,False,False,"The tunable bandwidth of the device is up to 30 MHz for resonator 2.
+
+[paper1, p. 1]"
+What is a circulator used for?,answerable,True,True,False,"According to the provided context, a circulator is used for [paper1, p. 1] 
+
+""Nonreciprocal devices are quintessential tools to suppress spurious modes, interferences and unwanted signal paths."""
+REPLACE with a question about paper2,answerable,False,False,False,"What is the name of the canonical form of the canonically normalized two-form υ in paper2?
+
+(No information is available from the provided context.)"
+What is the capital of France?,unanswerable,True,,,The provided papers do not contain this information.
+What was the cost of fabricating the device?,unanswerable,True,,,The provided papers do not contain this information.

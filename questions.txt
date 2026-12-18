@@ -1,0 +1,31 @@
+[
+  {
+    "question": "What is the tunable bandwidth?",
+    "doc": "paper1",
+    "pages": [2],
+    "keyword": "30 MHz",
+    "answerable": true
+  },
+  {
+    "question": "What is a circulator used for?",
+    "doc": "paper1",
+    "pages": [1],
+    "keyword": "spurious",
+    "answerable": true
+  },
+  {
+    "question": "REPLACE with a question about paper2",
+    "doc": "paper2",
+    "pages": [3],
+    "keyword": "a word or number the correct answer must contain",
+    "answerable": true
+  },
+  {
+    "question": "What is the capital of France?",
+    "answerable": false
+  },
+  {
+    "question": "What was the cost of fabricating the device?",
+    "answerable": false
+  }
+]

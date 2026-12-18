@@ -1,0 +1,13 @@
+Here is a summary of the research paper "paper1" in the four specified headings:
+
+**Objective**
+The objective of this paper is to demonstrate an on-chip magnetic-free circulator based on engineered optomechanical interactions, which can be used for nonreciprocal circuit elements in modern measurement and communication systems.
+
+**Method**
+The method used in this paper involves the design and fabrication of a microchip circulator device that utilizes controlled phase-sensitive interference of six distinct electromechanical signal conversion paths. The device consists of three high-impedance spiral inductors capacitively coupled to the in-plane vibrational modes of a dielectric nanostring mechanical resonator.
+
+**Key Results**
+The key results of this paper include the demonstration of a compact and noise-performance close to the quantum limit, with a high dynamic range, a tunable bandwidth of up to 30 MHz, and an in-situ reconfigurability as a beam splitter or wavelength converter. The device also shows promising potential for applications in quantum information processing and communication.
+
+**Limitations**
+Not stated in the excerpt.

@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+.streamlit/secrets.toml
+.env
+data/index/
+app_backup.py
+app_old.py
+*_test.py
+test_read.pypdfs/unit 3 os (2).pdf

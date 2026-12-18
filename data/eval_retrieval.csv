@@ -1,0 +1,4 @@
+question,pages,semantic,bm25,hybrid,hybrid_rerank
+What is the tunable bandwidth?,[2],1,5,2,2
+What is a circulator used for?,[1],1,3,1,1
+REPLACE with a question about paper2,[3],,,,

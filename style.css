@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --ink: #101936;
+  --deep: #141B4D;
+  --lens: #3B5BFF;
+  --violet: #7A5CFF;
+  --marker: #FFD43B;
+  --line: #D9DFF5;
+}
+
+/* Fonts: set on text elements only. Never on icon spans, or icon names
+   like "upload" show up as plain text. */
+html, body, .stApp, p, label, input, textarea, li, td, th {
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', sans-serif !important; letter-spacing: -0.02em; color: var(--ink); }
+[data-testid="stIconMaterial"], .material-symbols-rounded, .material-icons {
+  font-family: 'Material Symbols Rounded', 'Material Icons' !important;
+}
+
+/* ---------- colourful page background ---------- */
+.stApp {
+  background: linear-gradient(150deg, #E3E9FF 0%, #F1E7FF 45%, #FFF1CF 100%);
+  background-size: 160% 160%;
+  animation: drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+
+#MainMenu, footer { visibility: hidden; }
+header[data-testid="stHeader"] { background: transparent; }
+.block-container { padding-top: 2rem; max-width: 980px; }
+
+/* ---------- hero ---------- */
+.hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+  background: linear-gradient(120deg, #1B2672, #4B3FD1 60%, #7A5CFF);
+  background-size: 200% 200%; animation: heroShift 14s ease-in-out infinite alternate;
+  border-radius: 24px; padding: 1.6rem 2rem; margin-bottom: 1.4rem;
+  box-shadow: 0 16px 40px rgba(59,45,180,.35);
+}
+@keyframes heroShift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+.hero h1 { font-size: 2.7rem; font-weight: 800; margin: 0 0 .35rem; padding: 0; color: #fff; }
+.hero p { margin: 0; font-size: 1.05rem; color: #D9DEFF; max-width: 30rem; line-height: 1.5; }
+.lens-art { width: 280px; height: 170px; flex-shrink: 0; }
+.lens-art .back  { fill: rgba(255,255,255,.35); transform-box: fill-box; transform-origin: center; transform: rotate(-8deg); }
+.lens-art .back2 { fill: rgba(255,255,255,.18); transform-box: fill-box; transform-origin: center; transform: rotate(6deg); }
+.lens-art .front { fill: #fff; }
+.lens-art .ln { fill: #C9D1E8; }
+.lens-art .mark {
+  fill: var(--marker); opacity: .95;
+  transform-box: fill-box; transform-origin: left center;
+  animation: mark 7s ease-in-out infinite;
+}
+.lens-art .lens { animation: sweep 7s ease-in-out infinite; }
+.lens-art .badge { transform-box: fill-box; transform-origin: left center; animation: pop 7s ease-in-out infinite; }
+@keyframes sweep {
+  0%   { transform: translate(92px, 40px); }
+  35%  { transform: translate(112px, 80px); }
+  75%  { transform: translate(112px, 80px); }
+  100% { transform: translate(92px, 40px); }
+}
+@keyframes mark {
+  0%, 30%  { transform: scaleX(0); }
+  48%, 78% { transform: scaleX(1); }
+  95%, 100% { transform: scaleX(0); }
+}
+@keyframes pop {
+  0%, 48%  { transform: scale(0); opacity: 0; }
+  56%      { transform: scale(1.12); opacity: 1; }
+  62%, 78% { transform: scale(1); opacity: 1; }
+  90%, 100% { transform: scale(0); opacity: 0; }
+}
+
+/* ---------- buttons (including the uploader button) ---------- */
+.stButton > button, .stDownloadButton > button, [data-testid="stFileUploaderDropzone"] button {
+  border: 0; border-radius: 999px; color: #fff; font-weight: 600;
+  padding: .55rem 1.3rem;
+  background: linear-gradient(120deg, var(--lens), var(--violet), var(--lens));
+  background-size: 220% 100%;
+  box-shadow: 0 4px 14px rgba(59,91,255,.35);
+  transition: transform .18s ease, box-shadow .25s ease, background-position .6s ease;
+}
+.stButton > button:hover, [data-testid="stFileUploaderDropzone"] button:hover {
+  background-position: 100% 0; transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(59,91,255,.45); color: #fff; border: 0;
+}
+.stButton > button:active, [data-testid="stFileUploaderDropzone"] button:active {
+  transform: translateY(0) scale(.96); color: #fff;
+}
+.stButton > button:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
+.stButton > button p, [data-testid="stFileUploaderDropzone"] button p,
+[data-testid="stFileUploaderDropzone"] button span { color: #fff; }
+
+/* suggestion chips (needs Streamlit 1.39+ for the key class) */
+.st-key-chips .stButton > button {
+  background: #fff; color: var(--ink); border: 1px solid var(--line);
+  box-shadow: 0 3px 10px rgba(16,25,54,.06); width: 100%; font-weight: 500; text-align: left;
+}
+.st-key-chips .stButton > button p { color: var(--ink); }
+.st-key-chips .stButton > button:hover {
+  background: #fff; color: var(--ink); border: 1px solid var(--lens);
+  box-shadow: 0 10px 20px rgba(59,91,255,.2);
+}
+
+/* ---------- mode pills ---------- */
+div[role="radiogroup"] { gap: .5rem; flex-wrap: wrap; }
+div[role="radiogroup"] label {
+  background: rgba(255,255,255,.8); border: 1px solid var(--line); border-radius: 999px;
+  padding: .35rem 1.2rem; cursor: pointer; transition: all .2s ease;
+}
+div[role="radiogroup"] label > div:first-child { display: none; }
+div[role="radiogroup"] label:hover { border-color: var(--lens); transform: translateY(-2px); }
+div[role="radiogroup"] label:has(input:checked) {
+  background: linear-gradient(120deg, var(--lens), var(--violet)); border-color: transparent;
+  box-shadow: 0 8px 18px rgba(59,91,255,.4);
+}
+div[role="radiogroup"] label:has(input:checked) p { color: #fff; font-weight: 600; }
+
+/* ---------- sidebar: deep indigo ---------- */
+section[data-testid="stSidebar"] { background: linear-gradient(180deg, #141B4D 0%, #2B2A9A 100%); }
+section[data-testid="stSidebar"] h1, section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3, section[data-testid="stSidebar"] label p,
+section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p { color: #fff; }
+section[data-testid="stSidebar"] hr { border-color: rgba(255,255,255,.2); }
+[data-testid="stSidebarCollapseButton"] *, [data-testid="stSidebarHeader"] * { color: #fff !important; }
+[data-testid="stFileUploaderDropzone"] {
+  border: 2px dashed rgba(255,255,255,.55); border-radius: 16px;
+  background: rgba(255,255,255,.95); transition: all .25s ease;
+}
+[data-testid="stFileUploaderDropzone"]:hover { border-color: var(--marker); background: #fff; }
+.paper-pill {
+  display: inline-block; background: rgba(255,255,255,.15); color: #fff; font-weight: 600;
+  border: 1px solid rgba(255,255,255,.3); border-radius: 999px;
+  padding: .2rem .75rem; margin: 0 .3rem .4rem 0; font-size: .85rem;
+}
+.count { display: inline-block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--marker); }
+
+/* ---------- chat ---------- */
+[data-testid="stChatMessage"] {
+  background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--lens);
+  border-radius: 18px; padding: 1rem 1.2rem; box-shadow: 0 6px 18px rgba(59,45,180,.08);
+}
+.searched {
+  display: inline-block; background: #FFF3BF; border-left: 4px solid var(--marker);
+  border-radius: 6px; padding: .25rem .7rem; font-size: .85rem; color: #5B4B00; margin: .3rem 0 .6rem;
+}
+.thinking { display: flex; align-items: center; gap: .5rem; color: #4A5578; font-weight: 500; }
+.thinking span { width: 9px; height: 9px; border-radius: 50%; background: var(--lens); animation: bounce 1s ease-in-out infinite; }
+.thinking span:nth-child(2) { animation-delay: .15s; background: var(--violet); }
+.thinking span:nth-child(3) { animation-delay: .3s; background: var(--marker); }
+.thinking b { margin-left: .4rem; font-weight: 500; }
+@keyframes bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .5; } 40% { transform: translateY(-8px); opacity: 1; } }
+
+/* ---------- citation cards ---------- */
+details.cite {
+  background: #FBFCFF; border: 1px solid var(--line); border-left: 5px solid var(--marker);
+  border-radius: 12px; margin: .5rem 0; overflow: hidden; transition: box-shadow .2s ease;
+}
+details.cite:hover { box-shadow: 0 6px 16px rgba(16,25,54,.1); }
+details.cite summary { cursor: pointer; padding: .6rem .9rem; display: flex; align-items: center; gap: .6rem; list-style: none; font-weight: 600; }
+details.cite summary::-webkit-details-marker { display: none; }
+details.cite summary::after {
+  content: ""; margin-left: auto; width: 8px; height: 8px;
+  border-right: 2px solid #7482AD; border-bottom: 2px solid #7482AD;
+  transform: rotate(45deg); transition: transform .25s ease;
+}
+details.cite[open] summary::after { transform: rotate(-135deg); }
+.cite .doc { background: var(--deep); color: #fff; border-radius: 6px; padding: .1rem .5rem; font-size: .82rem; }
+.cite .pg { background: var(--marker); color: var(--ink); border-radius: 6px; padding: .1rem .5rem; font-size: .82rem; }
+.cite .body { padding: 0 .9rem .8rem; color: #39456B; font-size: .92rem; line-height: 1.55; }
+
+@media (max-width: 720px) {
+  .lens-art { display: none; }
+  .hero h1 { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .lens-art .mark { transform: scaleX(1); }
+}
